@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "paper-light",
+  "version": 1,
+  "name": "Paper",
+  "creator": "IntentKey Design",
+  "category": "minimal",
+  "description": "Clean white keys on soft grey. Quiet, bright and easy to read.",
+  "dark": false,
+  "colors": {
+    "background": [
+      "#EEF0F3"
+    ],
+    "key": "#FFFFFF",
+    "keyPressed": "#DDE1E7",
+    "specialKey": "#D5D9E0",
+    "specialKeyPressed": "#C3C8D1",
+    "label": "#111318",
+    "hint": "#5A6070",
+    "accent": "#2F5BEA",
+    "onAccent": "#FFFFFF",
+    "keyBorder": "#00000000"
+  },
+  "shape": {
+    "cornerRadius": 8,
+    "borderWidth": 0,
+    "shadow": 1
+  },
+  "typography": {
+    "weight": "regular"
+  },
+  "minRenderer": 1
+}

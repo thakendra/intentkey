@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "true-black",
+  "version": 1,
+  "name": "True Black",
+  "creator": "IntentKey Design",
+  "category": "amoled",
+  "description": "Pure black background that saves power on OLED screens, with thin outlined keys.",
+  "dark": true,
+  "colors": {
+    "background": [
+      "#000000"
+    ],
+    "key": "#121212",
+    "keyPressed": "#262626",
+    "specialKey": "#0A0A0A",
+    "specialKeyPressed": "#1C1C1C",
+    "label": "#EDEDED",
+    "hint": "#9A9A9A",
+    "accent": "#4ADE80",
+    "onAccent": "#04140A",
+    "keyBorder": "#FF2A2A2A"
+  },
+  "shape": {
+    "cornerRadius": 6,
+    "borderWidth": 1,
+    "shadow": 0
+  },
+  "typography": {
+    "weight": "regular"
+  },
+  "minRenderer": 1
+}

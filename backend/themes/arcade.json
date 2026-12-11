@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "id": "arcade",
+  "version": 1,
+  "name": "Arcade",
+  "creator": "IntentKey Design",
+  "category": "gaming",
+  "description": "Bold labels, raised keys and a hot-pink enter key.",
+  "dark": true,
+  "colors": {
+    "background": [
+      "#0D0221",
+      "#1B0638"
+    ],
+    "key": "#26104A",
+    "keyPressed": "#3A1A6B",
+    "specialKey": "#1A0A35",
+    "specialKeyPressed": "#2E1458",
+    "label": "#FFFFFF",
+    "hint": "#FFB8F0",
+    "accent": "#FF2E88",
+    "onAccent": "#1A0010",
+    "keyBorder": "#00000000"
+  },
+  "shape": {
+    "cornerRadius": 4,
+    "borderWidth": 0,
+    "shadow": 2
+  },
+  "typography": {
+    "weight": "bold"
+  },
+  "minRenderer": 1
+}

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Theme Studio -->
+    <string name="studio_title">Theme Studio</string>
+    <string name="studio_subtitle">Make your keyboard yours.</string>
+    <string name="studio_nav_desc">Browse, preview and apply keyboard themes</string>
+    <string name="studio_current">Current theme: %1$s</string>
+    <string name="studio_search">Search themes</string>
+    <string name="studio_close_search">Close search</string>
+    <string name="studio_clear_search">Clear search</string>
+    <string name="studio_search_hint">Theme, creator or category</string>
+    <string name="studio_tab_discover">Discover</string>
+    <string name="studio_tab_installed">Installed</string>
+    <string name="studio_tab_favorites">Favorites</string>
+
+    <string name="studio_category_all">All</string>
+    <string name="studio_category_minimal">Minimal</string>
+    <string name="studio_category_dark">Dark</string>
+    <string name="studio_category_amoled">AMOLED</string>
+    <string name="studio_category_neon">Neon</string>
+    <string name="studio_category_nature">Nature</string>
+    <string name="studio_category_gradient">Gradient</string>
+    <string name="studio_category_glass">Glass</string>
+    <string name="studio_category_productivity">Productivity</string>
+    <string name="studio_category_gaming">Gaming</string>
+
+    <string name="studio_sort_popular">Popular</string>
+    <string name="studio_sort_top_rated">Top rated</string>
+    <string name="studio_sort_newest">Newest</string>
+    <string name="studio_sort_no_data">No data yet</string>
+    <string name="studio_filter_free">Free only</string>
+    <string name="studio_filter_offline">Available offline</string>
+
+    <string name="studio_banner_saved">You’re offline. Showing themes saved from your last visit; installing new ones needs internet.</string>
+    <string name="studio_banner_sample">The community catalog isn’t reachable, so these are sample themes bundled with the app. They have no ratings or install counts.</string>
+    <string name="studio_retry">Retry</string>
+    <string name="studio_error_title">Couldn’t load themes</string>
+    <string name="studio_error_body">Check your connection and try again.</string>
+    <string name="studio_empty_search_title">No matching themes</string>
+    <string name="studio_empty_search_body">Try another search, category or filter.</string>
+    <string name="studio_empty_favorites_title">No favorites yet</string>
+    <string name="studio_empty_favorites_body">Tap the heart on a theme to keep it here.</string>
+    <string name="studio_empty_installed_title">No themes installed</string>
+    <string name="studio_empty_installed_body">Install a theme from Discover.</string>
+
+    <string name="studio_default_name">Default</string>
+    <string name="studio_default_description">IntentKey’s standard keyboard. It follows your Light/Dark setting and High contrast.</string>
+    <string name="studio_built_in">IntentKey</string>
+    <string name="studio_built_in_short">Built in</string>
+    <string name="studio_no_description">No description.</string>
+    <string name="studio_preview_of">Keyboard preview of %1$s</string>
+    <string name="studio_verified">Verified creator</string>
+    <string name="studio_favorite">Add %1$s to favorites</string>
+    <string name="studio_unfavorite">Remove %1$s from favorites</string>
+    <string name="studio_installs">%1$s installs</string>
+    <string name="studio_installs_one">1 install</string>
+    <string name="studio_free">Free</string>
+    <string name="studio_premium">Premium</string>
+    <string name="studio_premium_button">Premium · coming soon</string>
+    <string name="studio_premium_soon">Premium — coming soon. Purchases aren’t available yet.</string>
+
+    <string name="studio_install">Install</string>
+    <string name="studio_installing">Installing</string>
+    <string name="studio_apply">Apply</string>
+    <string name="studio_applied_label">Applied</string>
+    <string name="studio_uninstall">Uninstall</string>
+    <string name="studio_installed_named">%1$s installed</string>
+    <string name="studio_applied">%1$s is now your keyboard theme</string>
+    <string name="studio_uninstalled">%1$s uninstalled</string>
+    <string name="studio_error_offline">You’re offline. Connect to the internet to install this theme.</string>
+    <string name="studio_error_invalid">This theme’s file isn’t valid, so it wasn’t installed.</string>
+    <string name="studio_error_update">This theme needs a newer version of IntentKey.</string>
+    <string name="studio_error_failed">Couldn’t install the theme. Try again.</string>
+
+    <string name="studio_fact_rating">Rating</string>
+    <string name="studio_fact_price">Price</string>
+    <string name="studio_fact_category">Category</string>
+    <string name="studio_fact_compatibility">Compatibility</string>
+    <string name="studio_fact_size">Download size</string>
+    <string name="studio_fact_offline">Offline</string>
+    <string name="studio_rating_value">%1$s out of 5 · %2$d ratings</string>
+    <string name="studio_no_ratings">No ratings yet</string>
+    <string name="studio_compatibility_value">Works with this version of IntentKey, in every app and language</string>
+    <string name="studio_size_value">%1$d KB</string>
+    <string name="studio_offline_value">Works offline once installed</string>
+    <string name="studio_offline_installed">Installed on this phone; works offline</string>
+    <string name="studio_high_contrast_note">High contrast is on, so the keyboard keeps its high-contrast colors. Turn it off in Settings to see this theme.</string>
+    <string name="studio_rate_title">Rate this theme</string>
+    <string name="studio_rate_stars">%1$d stars</string>
+    <string name="studio_rate_note">Ratings are anonymous and count once per phone. A new rating replaces your earlier one.</string>
+    <string name="studio_rated">Thanks for rating</string>
+    <string name="studio_theme_mode_note">The Theme setting above applies to the Default theme.</string>
+</resources>

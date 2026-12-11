@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IntentKey Admin</title>
+<style>
+  :root { --bg:#fbfbfe; --fg:#14161b; --muted:#4a4f5c; --line:#cdd1da; --card:#f1f2f6; --accent:#4338ca; --onaccent:#fff; --warn:#8a4b00; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#121318; --fg:#f1f2f5; --muted:#c3c6cf; --line:#3d4049; --card:#1c1e24; --accent:#a5b4fc; --onaccent:#14161b; --warn:#ffc27a; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; } h2 { font-size: 18px; margin: 28px 0 8px; }
+  p.muted, .muted { color: var(--muted); }
+  section { background: var(--card); border-radius: 12px; padding: 16px; margin-top: 12px; }
+  label { display:block; font-weight:600; margin: 10px 0 4px; }
+  input[type=text], input[type=password], textarea, select { width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--fg); font:inherit; }
+  textarea { min-height: 60px; }
+  button { font:inherit; padding: 8px 14px; border-radius: 8px; border:1px solid var(--line); background:var(--bg); color:var(--fg); cursor:pointer; min-height:40px; }
+  button.primary { background: var(--accent); color: var(--onaccent); border-color: var(--accent); }
+  .row { display:flex; gap:8px; flex-wrap: wrap; align-items: center; }
+  .item { border-top: 1px solid var(--line); padding: 10px 0; }
+  .boundary { border-left: 4px solid var(--accent); padding-left: 12px; }
+  #status { min-height: 1.5em; font-weight: 600; }
+  table { width:100%; border-collapse: collapse; } td, th { text-align:left; padding:4px 6px; border-bottom:1px solid var(--line); }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>IntentKey organization admin</h1>
+  <p class="muted">Manage shared phrases, approved tones and language settings for your members.</p>
+  <section class="boundary">
+    <strong>What admins can and cannot see.</strong>
+    You can publish phrases and tone guides, choose allowed languages, require Zero-Trace, and see aggregate
+    action counts once at least five people have joined. You cannot see anything a member types, their Personal Voice,
+    anchors, phrases or history. IntentKey never stores message text, so none exists to show.
+  </section>
+
+  <section id="login">
+    <label for="orgId">Organization ID</label>
+    <input id="orgId" type="text" autocomplete="off">
+    <label for="adminKey">Admin key</label>
+    <input id="adminKey" type="password" autocomplete="off">
+    <div class="row" style="margin-top:12px"><button class="primary" id="load">Open</button></div>
+  </section>
+
+  <div id="status" role="status" aria-live="polite"></div>
+
+  <div id="org" class="hidden">
+    <section>
+      <h2 id="orgName" style="margin-top:0"></h2>
+      <p>Join code: <strong id="joinCode"></strong> <span class="muted">(members enter this in IntentKey → Settings → Organization)</span></p>
+      <button id="rotate">Replace join code</button>
+    </section>
+
+    <h2>Policy</h2>
+    <section>
+      <label><input type="checkbox" id="onlineDisabled"> Turn off online actions for members</label>
+      <label><input type="checkbox" id="zeroTrace"> Require Zero-Trace for online actions</label>
+      <label for="languages">Allowed languages (comma-separated codes, empty for all)</label>
+      <input id="languages" type="text" placeholder="en, es">
+      <label for="residency">Data residency note (informational)</label>
+      <input id="residency" type="text" placeholder="eu">
+    </section>
+
+    <h2>Shared phrases</h2>
+    <section><div id="phrases"></div><button id="addPhrase">Add phrase</button></section>
+
+    <h2>Approved tone guides</h2>
+    <section><div id="tones"></div><button id="addTone">Add tone guide</button></section>
+
+    <div class="row" style="margin-top:16px"><button class="primary" id="save">Save policy</button></div>
+
+    <h2>Usage</h2>
+    <section id="stats"></section>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let current = null;
+const status = (text) => { $('status').textContent = text; };
+const headers = () => ({ 'content-type': 'application/json', authorization: 'Admin ' + $('adminKey').value.trim() });
+const base = () => '/v1/admin/orgs/' + encodeURIComponent($('orgId').value.trim());
+
+async function call(path, options = {}) {
+  const res = await fetch(base() + path, { ...options, headers: headers() });
+  const body = res.status === 204 ? null : await res.json();
+  if (!res.ok) throw new Error(body?.error?.message || ('Error ' + res.status));
+  return body;
+}
+
+function field(labelText, value, attrs = {}) {
+  const wrap = document.createElement('div');
+  const label = document.createElement('label');
+  label.textContent = labelText;
+  const input = document.createElement(attrs.multiline ? 'textarea' : 'input');
+  if (!attrs.multiline) input.type = 'text';
+  input.value = value ?? '';
+  label.appendChild(input);
+  wrap.appendChild(label);
+  return [wrap, input];
+}
+
+function renderPhrases(list) {
+  const box = $('phrases'); box.innerHTML = '';
+  list.forEach((p, i) => {
+    const item = document.createElement('div'); item.className = 'item';
+    const [t, ti] = field('Title', p.title); const [x, xi] = field('Text', p.text, { multiline: true });
+    ti.oninput = () => (p.title = ti.value); xi.oninput = () => (p.text = xi.value);
+    const remove = document.createElement('button'); remove.textContent = 'Remove'; remove.onclick = () => { list.splice(i, 1); renderPhrases(list); };
+    item.append(t, x, remove); box.appendChild(item);
+  });
+}
+
+function renderTones(list) {
+  const box = $('tones'); box.innerHTML = '';
+  list.forEach((tone, i) => {
+    const item = document.createElement('div'); item.className = 'item';
+    const [n, ni] = field('Name', tone.name); const [d, di] = field('Description', tone.description);
+    ni.oninput = () => { tone.name = ni.value; tone.id = tone.id || ni.value.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40); };
+    di.oninput = () => (tone.description = di.value);
+    item.append(n, d);
+    for (const trait of ['formality', 'warmth', 'directness', 'brevity']) {
+      const label = document.createElement('label');
+      label.textContent = trait[0].toUpperCase() + trait.slice(1) + ' (0–4)';
+      const input = document.createElement('input'); input.type = 'range'; input.min = 0; input.max = 4; input.step = 1;
+      input.value = tone.traits[trait]; input.setAttribute('aria-valuetext', String(tone.traits[trait]));
+      input.oninput = () => { tone.traits[trait] = Number(input.value); input.setAttribute('aria-valuetext', input.value); };
+      label.appendChild(input); item.appendChild(label);
+    }
+    const [r, ri] = field('Cultural register id (optional, e.g. es.usted)', tone.register || '');
+    ri.oninput = () => (tone.register = ri.value || null);
+    const remove = document.createElement('button'); remove.textContent = 'Remove'; remove.onclick = () => { list.splice(i, 1); renderTones(list); };
+    item.append(r, remove); box.appendChild(item);
+  });
+}
+
+function render(org) {
+  current = org;
+  $('org').classList.remove('hidden');
+  $('orgName').textContent = org.name;
+  $('joinCode').textContent = org.joinCode;
+  const p = org.policy;
+  $('onlineDisabled').checked = p.onlineActions === 'disabled';
+  $('zeroTrace').checked = !!p.zeroTraceRequired;
+  $('languages').value = (p.allowedLanguages || []).join(', ');
+  $('residency').value = p.dataResidency || '';
+  renderPhrases(p.phrases); renderTones(p.toneGuides);
+}
+
+async function loadStats() {
+  const s = await call('/stats');
+  const box = $('stats'); box.innerHTML = '';
+  const note = document.createElement('p'); note.className = 'muted'; note.textContent = s.note; box.appendChild(note);
+  if (s.days) {
+    const members = document.createElement('p'); members.textContent = s.members + ' members'; box.appendChild(members);
+    const table = document.createElement('table');
+    table.innerHTML = '<thead><tr><th>Day</th><th>Online actions</th></tr></thead>';
+    const body = document.createElement('tbody');
+    s.days.forEach((d) => { const tr = document.createElement('tr'); tr.innerHTML = '<td></td><td></td>'; tr.children[0].textContent = d.day; tr.children[1].textContent = d.actions; body.appendChild(tr); });
+    table.appendChild(body); box.appendChild(table);
+  }
+}
+
+$('load').onclick = async () => {
+  try { status('Loading…'); render(await call('')); await loadStats(); status(''); } catch (e) { status(e.message); }
+};
+$('rotate').onclick = async () => {
+  if (!confirm('Replace the join code? The old code stops working; current members stay joined.')) return;
+  try { render(await call('/join-code', { method: 'POST' })); status('Join code replaced.'); } catch (e) { status(e.message); }
+};
+$('addPhrase').onclick = () => { current.policy.phrases.push({ title: '', text: '' }); renderPhrases(current.policy.phrases); };
+$('addTone').onclick = () => { current.policy.toneGuides.push({ id: '', name: '', description: '', traits: { formality: 2, warmth: 2, directness: 2, brevity: 2 }, register: null }); renderTones(current.policy.toneGuides); };
+$('save').onclick = async () => {
+  const p = current.policy;
+  p.onlineActions = $('onlineDisabled').checked ? 'disabled' : 'allowed';
+  p.zeroTraceRequired = $('zeroTrace').checked;
+  p.allowedLanguages = $('languages').value.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+  p.dataResidency = $('residency').value.trim() || null;
+  p.phrases = p.phrases.filter((x) => x.title.trim() && x.text.trim());
+  p.toneGuides = p.toneGuides.filter((t) => t.name.trim()).map((t) => ({ ...t, id: t.id || t.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40) }));
+  try { render(await call('/policy', { method: 'PUT', body: JSON.stringify(p) })); status('Policy saved. Members get it the next time IntentKey refreshes.'); } catch (e) { status(e.message); }
+};
+</script>
+</body>
+</html>

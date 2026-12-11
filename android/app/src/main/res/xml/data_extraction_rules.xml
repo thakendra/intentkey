@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Only keyboard preferences are backed up or transferred. Protected words, locked phrases,
+  Personal Voice, online-action consent and the anonymous install token stay on this device,
+  so deleting them in the app removes them everywhere.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="file" path="datastore/settings.preferences_pb" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="datastore/settings.preferences_pb" />
+    </device-transfer>
+</data-extraction-rules>

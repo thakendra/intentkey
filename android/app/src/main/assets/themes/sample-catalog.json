@@ -1,0 +1,154 @@
+{
+  "themes": [
+    {
+      "spec": {
+        "schema": 1,
+        "id": "paper-light",
+        "version": 1,
+        "name": "Paper",
+        "creator": "IntentKey Design",
+        "category": "minimal",
+        "description": "Clean white keys on soft grey. Quiet, bright and easy to read.",
+        "dark": false,
+        "colors": {
+          "background": [
+            "#EEF0F3"
+          ],
+          "key": "#FFFFFF",
+          "keyPressed": "#DDE1E7",
+          "specialKey": "#D5D9E0",
+          "specialKeyPressed": "#C3C8D1",
+          "label": "#111318",
+          "hint": "#5A6070",
+          "accent": "#2F5BEA",
+          "onAccent": "#FFFFFF",
+          "keyBorder": "#00000000"
+        },
+        "shape": {
+          "cornerRadius": 8,
+          "borderWidth": 0,
+          "shadow": 1
+        },
+        "typography": {
+          "weight": "regular"
+        },
+        "minRenderer": 1
+      },
+      "publishedAt": "2026-09-02",
+      "price": "free"
+    },
+    {
+      "spec": {
+        "schema": 1,
+        "id": "graphite",
+        "version": 1,
+        "name": "Graphite",
+        "creator": "IntentKey Design",
+        "category": "dark",
+        "description": "A calm charcoal keyboard with a soft blue accent for low-light typing.",
+        "dark": true,
+        "colors": {
+          "background": [
+            "#1B1D22"
+          ],
+          "key": "#2E3138",
+          "keyPressed": "#41454E",
+          "specialKey": "#24262C",
+          "specialKeyPressed": "#373A42",
+          "label": "#F2F3F5",
+          "hint": "#A7ACB7",
+          "accent": "#7C9CFF",
+          "onAccent": "#0B1020",
+          "keyBorder": "#00000000"
+        },
+        "shape": {
+          "cornerRadius": 8,
+          "borderWidth": 0,
+          "shadow": 0
+        },
+        "typography": {
+          "weight": "regular"
+        },
+        "minRenderer": 1
+      },
+      "publishedAt": "2026-09-05",
+      "price": "free"
+    },
+    {
+      "spec": {
+        "schema": 1,
+        "id": "midnight-neon",
+        "version": 1,
+        "name": "Midnight Neon",
+        "creator": "IntentKey Design",
+        "category": "neon",
+        "description": "Deep violet night with a single cyan glow on borders and the enter key.",
+        "dark": true,
+        "colors": {
+          "background": [
+            "#0B0A1A",
+            "#1A0B2E"
+          ],
+          "key": "#1C1830",
+          "keyPressed": "#2C2648",
+          "specialKey": "#141127",
+          "specialKeyPressed": "#241F3A",
+          "label": "#F4F1FF",
+          "hint": "#B9A8F0",
+          "accent": "#22D3EE",
+          "onAccent": "#041217",
+          "keyBorder": "#4D22D3EE"
+        },
+        "shape": {
+          "cornerRadius": 10,
+          "borderWidth": 1,
+          "shadow": 0
+        },
+        "typography": {
+          "weight": "medium"
+        },
+        "minRenderer": 1
+      },
+      "publishedAt": "2026-09-14",
+      "price": "free"
+    },
+    {
+      "spec": {
+        "schema": 1,
+        "id": "frosted-glass",
+        "version": 1,
+        "name": "Frosted Glass",
+        "creator": "IntentKey Design",
+        "category": "glass",
+        "description": "See-through keys with a light frost edge over a twilight gradient.",
+        "dark": true,
+        "colors": {
+          "background": [
+            "#1E2A44",
+            "#2B1E44"
+          ],
+          "key": "#33FFFFFF",
+          "keyPressed": "#4DFFFFFF",
+          "specialKey": "#1FFFFFFF",
+          "specialKeyPressed": "#33FFFFFF",
+          "label": "#FFFFFF",
+          "hint": "#D5DCEB",
+          "accent": "#93C5FD",
+          "onAccent": "#0B1530",
+          "keyBorder": "#40FFFFFF"
+        },
+        "shape": {
+          "cornerRadius": 12,
+          "borderWidth": 1,
+          "shadow": 0
+        },
+        "typography": {
+          "weight": "regular"
+        },
+        "minRenderer": 1
+      },
+      "publishedAt": "2026-09-28",
+      "price": "free"
+    }
+  ]
+}

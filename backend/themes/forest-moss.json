@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "id": "forest-moss",
+  "version": 1,
+  "name": "Forest Moss",
+  "creator": "IntentKey Design",
+  "category": "nature",
+  "description": "Muted greens inspired by moss and pine. Easy on the eyes outdoors and at night.",
+  "dark": true,
+  "colors": {
+    "background": [
+      "#1F2B22",
+      "#16201A"
+    ],
+    "key": "#2C3B30",
+    "keyPressed": "#3B4E40",
+    "specialKey": "#233027",
+    "specialKeyPressed": "#324236",
+    "label": "#EEF5EC",
+    "hint": "#A9C2A8",
+    "accent": "#8BC34A",
+    "onAccent": "#0E1A06",
+    "keyBorder": "#00000000"
+  },
+  "shape": {
+    "cornerRadius": 9,
+    "borderWidth": 0,
+    "shadow": 0
+  },
+  "typography": {
+    "weight": "regular"
+  },
+  "minRenderer": 1
+}

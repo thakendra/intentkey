@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IntentKey Metrics</title>
+<style>
+  :root {
+    --bg: #f6f7fb; --card: #ffffff; --ink: #191a23; --muted: #5d6170; --line: #e3e5ec;
+    --accent: #4338ca; --good: #0f7a4f; --good-bg: #e3f5ec; --bad: #a3261b; --bad-bg: #fbe7e5; --bar: #c7cbf5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111218; --card: #1b1c25; --ink: #eceef5; --muted: #a2a6b6; --line: #2c2e3a; --accent: #a5b4fc; --good: #6ee7b7; --good-bg: #123326; --bad: #fca5a5; --bad-bg: #3a1716; --bar: #3b3f7a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 20px 16px 8px; max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between; }
+  h1 { font-size: 22px; margin: 0; }
+  h2 { font-size: 15px; margin: 0 0 10px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  main { max-width: 1180px; margin: 0 auto; padding: 8px 16px 40px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; min-width: 0; }
+  .wide { grid-column: 1 / -1; }
+  .muted { color: var(--muted); }
+  .targets { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .target { border-radius: 12px; padding: 12px; border: 1px solid var(--line); }
+  .target b { font-size: 26px; display: block; }
+  .met { background: var(--good-bg); } .met .state { color: var(--good); }
+  .below { background: var(--bad-bg); } .below .state { color: var(--bad); }
+  .row { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .bar { height: 8px; border-radius: 4px; background: var(--bar); margin-top: 3px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; }
+  .scroll { overflow-x: auto; }
+  form { display: flex; gap: 8px; flex-wrap: wrap; }
+  input { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); min-width: 260px; }
+  button { padding: 8px 14px; border-radius: 8px; border: 0; background: var(--accent); color: #fff; font-weight: 600; cursor: pointer; }
+  .feedback { border-bottom: 1px solid var(--line); padding: 8px 0; }
+  .feedback:last-child { border-bottom: 0; }
+  code { font-size: 12px; word-break: break-all; }
+  #error { color: var(--bad); }
+</style>
+</head>
+<body>
+<header>
+  <h1>IntentKey metrics</h1>
+  <form id="login">
+    <input id="key" type="password" autocomplete="off" placeholder="Metrics key (METRICS_ADMIN_KEY)" aria-label="Metrics key">
+    <button>Load</button>
+  </form>
+  <span id="error" role="alert"></span>
+</header>
+<main id="root" aria-live="polite">
+  <p class="card wide muted">Enter the metrics key to load the dashboard. Every number here is a count: IntentKey never collects what people type.</p>
+</main>
+<script>
+const $ = (tag, attrs = {}, ...children) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k === 'class' ? (el.className = v) : el.setAttribute(k, v);
+  for (const c of children) el.append(c instanceof Node ? c : document.createTextNode(String(c ?? '')));
+  return el;
+};
+const pct = (v) => (v === null || v === undefined ? '—' : `${Math.round(v * 1000) / 10}%`);
+const usd = (v) => (v === null || v === undefined ? '—' : `$${v > 0 && v < 0.01 ? v.toFixed(5) : v.toFixed(2)}`);
+const ms = (v) => (v === null || v === undefined ? '—' : v >= 1000 ? `${(v / 1000).toFixed(1)} s` : `${v} ms`);
+const card = (title, wide, ...body) => $('section', { class: wide ? 'card wide' : 'card' }, $('h2', {}, title), ...body);
+const row = (label, value) => $('div', { class: 'row' }, $('span', {}, label), $('strong', {}, value));
+const table = (head, rows) => $('div', { class: 'scroll' }, $('table', {}, $('thead', {}, $('tr', {}, ...head.map((h) => $('th', {}, h)))), $('tbody', {}, ...rows.map((r) => $('tr', {}, ...r.map((c) => $('td', {}, c)))))));
+
+function render(d) {
+  const root = document.getElementById('root');
+  root.replaceChildren();
+
+  root.append(card('Goals', true, $('div', { class: 'targets' }, ...d.targets.map((t) => {
+    const met = t.actual !== null && t.actual >= t.target;
+    const state = t.actual === null ? 'No data yet' : met ? 'Met' : 'Below goal';
+    return $('div', { class: `target ${t.actual === null ? '' : met ? 'met' : 'below'}` }, $('span', { class: 'muted' }, t.name), $('b', {}, pct(t.actual)), $('span', { class: 'state' }, `${state} · goal ${pct(t.target)}`));
+  }))));
+
+  const top = Math.max(1, ...d.funnel.map((f) => f.installs));
+  root.append(card('Onboarding funnel', false,
+    $('p', { class: 'muted' }, `${d.reportingInstalls} of ${d.installs} installs share usage counts.`),
+    ...d.funnel.map((f) => $('div', {}, row(f.step, f.installs), $('div', { class: 'bar', style: `width:${(f.installs / top) * 100}%` })))));
+
+  root.append(card('Keyboard activation', false,
+    row('Keyboard enabled', `${d.activation.enabled} (${pct(d.activation.enabledRate)})`),
+    row('Keyboard selected', `${d.activation.selected} (${pct(d.activation.selectedRate)})`),
+    row('First useful AI action', `${d.firstAiAction.installs} (${pct(d.firstAiAction.rate)})`),
+    $('p', { class: 'muted' }, 'Activation counts typing with the keyboard, not opening the app.')));
+
+  root.append(card('Retention (typing with the keyboard)', false,
+    table(['Day', 'Cohort', 'Retained', 'Rate'], d.retention.map((r) => [`D${r.day}`, r.cohort, r.retained, pct(r.rate)]))));
+
+  root.append(card('Last 7 days', false,
+    row('Weekly keyboard users', d.weekly.keyboardUsers),
+    row('Weekly active users', d.weekly.activeUsers),
+    row('AI actions', d.weekly.aiActions),
+    row('AI actions per active user', d.weekly.aiActionsPerActiveUser ?? '—'),
+    row('Estimated AI cost', usd(d.weekly.aiCost)),
+    row('AI cost per active user', usd(d.weekly.aiCostPerActiveUser))));
+
+  root.append(card('AI features (last 7 days)', true, d.features.length === 0 ? $('p', { class: 'muted' }, 'No AI actions yet.') :
+    table(['Feature', 'Calls', 'Success', 'p50', 'p90', 'Cost', 'Per call', 'Fallbacks', 'Helpful', 'Errors'],
+      d.features.map((f) => [f.feature, f.calls, pct(f.successRate), ms(f.p50), ms(f.p90), usd(f.cost), usd(f.costPerCall), f.fallbacks,
+        f.ratings ? `${pct(f.helpful)} of ${f.ratings}` : '—', Object.entries(f.errors).map(([k, v]) => `${k} ${v}`).join(', ') || '—']))));
+
+  root.append(card('Monetization', false,
+    row('Saw the Pro offer', d.monetization.shown),
+    row('Tapped the offer', d.monetization.tapped),
+    row('Paid', d.monetization.paid),
+    row('Paid / all installs', pct(d.monetization.conversionRate)),
+    row('Paid / saw offer', pct(d.monetization.offerConversion))));
+
+  root.append(card('Model routing', false,
+    row('Provider', d.routing.provider),
+    row('Fast tier', d.routing.fast.join(' → ') || '—'),
+    row('Advanced tier', d.routing.advanced.join(' → ') || '—'),
+    row('Image tier', d.routing.image.join(' → ') || '—'),
+    row('Daily spend cap (free / Pro)', `${usd(d.routing.dailyCostCap.free)} / ${usd(d.routing.dailyCostCap.plus)}`)));
+
+  root.append(card('Top crashes', true, d.crashes.length === 0 ? $('p', { class: 'muted' }, 'No crashes reported.') :
+    table(['Count', 'Last seen', 'Version', 'Signature'], d.crashes.map((c) => [c.count, c.lastDay, c.appVersion, $('code', {}, c.signature)]))));
+
+  root.append(card('Recent feedback', true, d.feedback.length === 0 ? $('p', { class: 'muted' }, 'No feedback yet.') :
+    $('div', {}, ...d.feedback.map((f) => $('div', { class: 'feedback' },
+      $('strong', {}, `${'★'.repeat(f.rating)}${'☆'.repeat(5 - f.rating)} · ${f.category}`),
+      $('span', { class: 'muted' }, ` · ${f.at.slice(0, 16).replace('T', ' ')}${f.appVersion ? ' · v' + f.appVersion : ''}${f.device ? ' · ' + f.device : ''}`),
+      f.message ? $('p', {}, f.message) : '')))));
+
+  root.append($('p', { class: 'muted wide' }, `Computed for ${d.generatedFor}. Costs are estimates from token counts and MODEL_PRICES.`));
+}
+
+async function load(key) {
+  const error = document.getElementById('error');
+  error.textContent = '';
+  const res = await fetch('/v1/admin/metrics', { headers: { 'x-metrics-key': key } });
+  if (!res.ok) { error.textContent = res.status === 401 ? 'That key is not valid.' : `Error ${res.status}`; return; }
+  try { sessionStorage.setItem('metricsKey', key); } catch {}
+  render(await res.json());
+}
+
+document.getElementById('login').addEventListener('submit', (e) => { e.preventDefault(); load(document.getElementById('key').value.trim()); });
+try { const saved = sessionStorage.getItem('metricsKey'); if (saved) load(saved); } catch {}
+</script>
+</body>
+</html>

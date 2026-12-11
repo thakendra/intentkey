@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigation -->
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_assistant">Assistant</string>
+    <string name="settings_languages_desc">Keyboard languages and typing in your script</string>
+    <string name="settings_voice_desc">Personal Voice profiles, dictionary and glossary</string>
+    <string name="settings_privacy_desc">Online actions, Zero-Trace, what was sent and your data</string>
+    <string name="settings_notes_desc">Saved addresses, links and templates, also in the keyboard</string>
+    <string name="action_paste">Paste</string>
+    <string name="action_share">Share</string>
+
+    <!-- Home -->
+    <string name="home_greeting_morning">Good morning 👋</string>
+    <string name="home_greeting_afternoon">Good afternoon 👋</string>
+    <string name="home_greeting_evening">Good evening 👋</string>
+    <string name="home_greeting_night">Hello 👋</string>
+    <plurals name="home_tasks_today">
+        <item quantity="one">%1$d task for today</item>
+        <item quantity="other">%1$d tasks for today</item>
+    </plurals>
+    <string name="home_no_tasks_title">Nothing planned today</string>
+    <string name="home_no_tasks_body">Add a task, or ask the Assistant to plan your day.</string>
+    <string name="home_plan_with_ai">Plan my day</string>
+    <string name="home_tools">AI tools</string>
+    <string name="home_keyboard">Keyboard</string>
+    <string name="tool_assistant">Assistant</string>
+    <string name="tool_reply">Smart Reply</string>
+    <string name="tool_write">Write for me</string>
+    <string name="tool_notes">Notes</string>
+    <string name="tool_images">Images</string>
+    <string name="tool_study">Study</string>
+    <string name="tool_web">Web answer</string>
+    <string name="tool_theme_ai">AI Themes</string>
+
+    <!-- Tasks -->
+    <string name="task_all">All</string>
+    <string name="task_category_personal">Personal</string>
+    <string name="task_category_work">Work</string>
+    <string name="task_add_fab">Task</string>
+    <string name="task_new">New task</string>
+    <string name="task_edit">Edit task</string>
+    <string name="task_describe">Describe it (optional)</string>
+    <string name="task_describe_hint">Breakfast with Alice tomorrow 9:30</string>
+    <string name="task_fill_ai">Fill in with AI</string>
+    <string name="task_fill_nothing">No task found in that. Type the title below instead.</string>
+    <string name="task_add_more">Also add %1$d more</string>
+    <string name="task_title">Title</string>
+    <string name="task_today">Today</string>
+    <string name="task_tomorrow">Tomorrow</string>
+    <string name="task_pick_date">Pick a day</string>
+    <string name="task_no_date">No day</string>
+    <string name="task_any_time">Any time</string>
+    <string name="task_pick_time">Set a time</string>
+    <string name="task_remind">Remind me</string>
+    <string name="task_remind_desc">A notification at the task time. Needs a day and a time.</string>
+    <string name="task_reminder_on">Reminder on</string>
+    <string name="task_notes">Notes (stay on this phone)</string>
+    <string name="task_save">Save</string>
+    <string name="task_delete">Delete</string>
+    <string name="task_phone_calendar">Add to phone calendar</string>
+    <string name="task_mark_done">Mark as done</string>
+    <string name="task_mark_open">Mark as not done</string>
+    <string name="task_stat_done">completed</string>
+    <string name="task_stat_left">left to do</string>
+    <string name="task_add">Add</string>
+    <string name="task_added">Added ✓</string>
+
+    <!-- Calendar -->
+    <string name="calendar_title">Calendar</string>
+    <string name="calendar_previous_week">Previous week</string>
+    <string name="calendar_next_week">Next week</string>
+    <string name="calendar_empty">No tasks on this day. Tap + to add one.</string>
+    <string name="calendar_has_tasks">has tasks</string>
+    <string name="calendar_someday">No day set</string>
+
+    <!-- Reminders -->
+    <string name="reminders_channel">Task reminders</string>
+    <string name="reminders_channel_desc">Reminders for tasks in your IntentKey planner.</string>
+    <string name="reminders_default_title">Task reminder</string>
+    <string name="reminders_body">Time for this task. Tap to open your plan.</string>
+
+    <!-- Speech -->
+    <string name="speech_speak">Speak</string>
+    <string name="speech_unavailable">Speech input isn’t available on this phone.</string>
+
+    <!-- Assistant -->
+    <string name="assistant_title">AI Assistant</string>
+    <string name="assistant_greeting">Hi! I can plan your day, write messages and emails, explain or summarize things and help you decide. Ask in any language. To plan, I see the titles and times of your upcoming tasks (not their notes).</string>
+    <string name="assistant_consent_title">The Assistant works online</string>
+    <string name="assistant_consent_body">What you type, the conversation so far and the titles and times of your upcoming tasks are sent to %1$s to write each answer. IntentKey keeps no copy, and the conversation is cleared when the app closes.</string>
+    <string name="assistant_input_hint">Message…</string>
+    <string name="assistant_send">Send</string>
+    <string name="assistant_clear">Clear conversation</string>
+    <string name="assistant_thinking">Thinking…</string>
+    <string name="assistant_prompt_plan_day">Plan my day</string>
+    <string name="assistant_prompt_week">What’s in my calendar this week?</string>
+    <string name="assistant_prompt_leave">Write a leave letter for tomorrow</string>
+    <string name="assistant_prompt_explain">Explain how to save money on a small salary</string>
+    <string name="assistant_prompt_decide">Scooter or public bus for work?</string>
+    <string name="ask_mode_chat">Chat</string>
+    <string name="ask_mode_explain">Explain</string>
+    <string name="ask_mode_summarize">Summarize</string>
+    <string name="ask_mode_decide">Pros &amp; cons</string>
+    <string name="ask_mode_complete">Complete</string>
+
+    <!-- Tools -->
+    <string name="tools_consent_title">This tool works online</string>
+    <string name="tools_consent_body">What you type is sent to %1$s to create the result. IntentKey keeps no copy.</string>
+    <string name="reply_tool_intro">Paste a message you received and get three replies in the same language and style. Copy the one you like.</string>
+    <string name="reply_tool_message">Message you received</string>
+    <string name="reply_tool_get">Suggest replies</string>
+    <string name="write_tool_intro">Say what you want in a few words or speak it; get a ready message, email, leave letter or application.</string>
+    <string name="write_tool_instruction">What should it say?</string>
+    <string name="write_tool_hint">leave letter, sick tomorrow, 2 days</string>
+    <string name="write_tool_go">Write it</string>
+    <string name="write_tool_subject">Subject</string>
+    <string name="web_tool_intro">A short answer from web search, with its sources so you can check them.</string>
+    <string name="web_tool_question">Your question</string>
+    <string name="web_tool_go">Search</string>
+
+    <!-- Notes -->
+    <string name="notes_search">Search notes</string>
+    <string name="notes_add">New note</string>
+    <string name="notes_edit">Edit note</string>
+    <string name="notes_all">All notes</string>
+    <string name="notes_title">Title (optional)</string>
+    <string name="notes_text">Text</string>
+    <string name="notes_pin_keyboard">Pin: show in the keyboard’s Clipboard</string>
+    <string name="notes_empty_title">No notes yet</string>
+    <string name="notes_empty_body">Save addresses, account names, links and message templates here to paste them anywhere. Pin a copy from the keyboard’s Clipboard and it appears here too. Notes stay on this phone.</string>
+    <string name="notes_save">Save as note</string>
+    <string name="notes_saved">Saved to Notes</string>
+    <string name="note_tag_text">Text</string>
+    <string name="note_tag_address">Address</string>
+    <string name="note_tag_link">Link</string>
+    <string name="note_tag_template">Template</string>
+    <string name="note_tag_contact">Contact</string>
+    <string name="note_tag_idea">Idea</string>
+
+    <!-- AI themes -->
+    <string name="theme_ai_intro">Describe the keyboard you want. IntentKey designs it and checks that the keys stay easy to read before you apply it.</string>
+    <string name="theme_ai_describe">Describe your theme</string>
+    <string name="theme_ai_create">Create theme</string>
+    <string name="theme_ai_apply">Apply</string>
+    <string name="theme_ai_again">Try another</string>
+    <string name="theme_ai_applied">Theme applied to your keyboard</string>
+    <string name="theme_ai_rejected">That theme couldn’t be applied. Try another.</string>
+    <string name="theme_ai_preview">Preview of %1$s</string>
+    <string name="theme_ai_example_gold">Black and gold premium</string>
+    <string name="theme_ai_example_pastel">Pastel pink cute</string>
+    <string name="theme_ai_example_neon">Neon gamer</string>
+    <string name="theme_ai_example_nature">Calm forest green</string>
+    <string name="theme_ai_example_dashain">Dashain red and gold</string>
+
+    <!-- Keyboard: AI tools -->
+    <string name="ask_short">Ask AI</string>
+    <string name="reply_short">Reply</string>
+    <string name="write_short">Write</string>
+    <string name="tasks_short">Tasks</string>
+    <string name="clipboard_short">Clipboard</string>
+    <string name="ask_title">Ask AI</string>
+    <string name="tools_ask_desc">Ask anything, explain, summarize, complete or weigh pros and cons</string>
+    <string name="ask_how">Type a question or a request, for example “email to landlord about the leaking tap” or “what is VAT”, then tap Ask AI. Or copy a message first and tap Ask AI to have it explained. Nothing is sent until you tap.</string>
+    <string name="ask_from_clipboard">Copied:</string>
+    <string name="ask_mode_ask">Ask</string>
+    <string name="ask_continue">Open in app</string>
+    <string name="ask_practice_answer">This practice box never goes online. In a real chat, Ask AI answers here and you can insert or copy the answer.</string>
+    <string name="tasks_title">Tasks from text</string>
+    <string name="tools_tasks_desc">Find tasks in a message and add them to your planner</string>
+    <string name="tasks_how">Type or copy something with things to do, for example “bholi 3 baje client meeting, beluka milk kinne”, then tap Tasks. IntentKey finds the tasks; you choose which to add to your planner.</string>
+    <string name="tasks_loading">Finding tasks…</string>
+    <string name="tasks_none">No tasks found in this text.</string>
+    <string name="tasks_add_all">Add all</string>
+    <string name="tasks_added">Added to your planner</string>
+    <string name="tasks_note">Tasks with a day and time get a reminder. See them in IntentKey’s Calendar.</string>
+    <string name="tasks_practice_task">Breakfast with Alice</string>
+</resources>

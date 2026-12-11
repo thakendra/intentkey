@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "sunrise",
+  "version": 1,
+  "name": "Sunrise",
+  "creator": "IntentKey Design",
+  "category": "gradient",
+  "description": "Peach to lilac gradient behind soft translucent keys.",
+  "dark": false,
+  "colors": {
+    "background": [
+      "#FFE3D3",
+      "#F9C6D9",
+      "#E3D3FF"
+    ],
+    "key": "#D9FFFFFF",
+    "keyPressed": "#F2FFFFFF",
+    "specialKey": "#99FFFFFF",
+    "specialKeyPressed": "#BFFFFFFF",
+    "label": "#1D1530",
+    "hint": "#5E4F75",
+    "accent": "#7C3AED",
+    "onAccent": "#FFFFFF",
+    "keyBorder": "#00000000"
+  },
+  "shape": {
+    "cornerRadius": 12,
+    "borderWidth": 0,
+    "shadow": 0
+  },
+  "typography": {
+    "weight": "regular"
+  },
+  "minRenderer": 1
+}

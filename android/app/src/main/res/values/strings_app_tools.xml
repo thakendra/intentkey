@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Voice profiles -->
+    <string name="profiles_body">Make a profile for each way you write, like Work or Friends. Pick one per app in Settings, or switch from the keyboard by tapping the profile name.</string>
+    <string name="profiles_samples">Samples: %1$d</string>
+    <string name="profiles_edit">Edit %1$s</string>
+    <string name="profiles_add">Add %1$s</string>
+    <string name="profiles_name">Profile name</string>
+    <string name="profiles_delete">Delete profile</string>
+    <string name="profiles_delete_body">The profile and its samples are removed from this phone.</string>
+    <string name="profile_work">Work</string>
+    <string name="profile_friends">Friends</string>
+    <string name="profile_support">Support</string>
+    <string name="profile_custom">Custom</string>
+    <string name="samples_title">Calibrate from your writing (optional)</string>
+    <string name="samples_body">Add a few messages you wrote. IntentKey estimates your traits from them on this phone. Samples are never sent or used to train anything; only the traits are used.</string>
+    <string name="samples_hint">A message you wrote</string>
+    <string name="samples_add">Add sample</string>
+    <string name="samples_calibrate">Set traits from samples</string>
+    <string name="samples_delete">Delete sample</string>
+    <string name="samples_delete_all">Delete all samples</string>
+    <string name="samples_calibrated">Traits updated from your samples</string>
+    <string name="samples_too_short">Add longer samples to calibrate</string>
+    <string name="samples_sensitive_title">This looks sensitive</string>
+    <string name="samples_sensitive_body">It may contain a number, email address or link. Samples stay on this phone, but you may want to edit it first.</string>
+    <string name="samples_save_anyway">Save anyway</string>
+    <string name="samples_edit_first">Edit first</string>
+
+    <!-- Tones -->
+    <string name="tones_title">Tone presets</string>
+    <string name="tones_body">Reusable tones you can apply from the keyboard’s Tones tool. Organization tones appear here when you join one.</string>
+    <string name="tones_edit">Edit %1$s</string>
+    <string name="tones_delete">Delete %1$s</string>
+    <string name="tones_new">New tone</string>
+    <string name="tones_edit_title">Tone</string>
+    <string name="tones_name">Name, like “Client update”</string>
+    <string name="anchors_app_note">To pin specific words before a rewrite, use Intent Anchors from the keyboard’s More menu.</string>
+
+    <!-- Glossary -->
+    <string name="glossary_title">Glossary</string>
+    <string name="glossary_body">Terms rewrites and translations must respect.</string>
+    <string name="glossary_screen_body">Product names, technical terms, or words with a preferred translation. Glossary terms are sent with online actions so the result uses them.</string>
+    <string name="glossary_term">Term</string>
+    <string name="glossary_keep">Keep exactly as written</string>
+    <string name="glossary_preferred">Preferred wording or translation</string>
+    <string name="glossary_add">Add term</string>
+
+    <!-- Phrases and shortcuts -->
+    <string name="phrases_screen_body">Phrases appear in the keyboard’s Phrases tool. Shortcuts show their phrase in the suggestion strip when you type the trigger word; nothing expands without a tap.</string>
+    <string name="phrases_title_hint">Title</string>
+    <string name="phrases_text_hint">Phrase</string>
+    <string name="phrases_variables">You can use {date}, {time}, {day}, {tomorrow} and {cursor}.</string>
+    <string name="phrases_add">Add phrase</string>
+    <string name="shortcuts_title">Shortcuts</string>
+    <string name="shortcuts_body">For example, typing “omw” offers “On my way”.</string>
+    <string name="shortcuts_trigger">Trigger word</string>
+    <string name="shortcuts_expansion">Phrase</string>
+    <string name="shortcuts_add">Add shortcut</string>
+
+    <!-- Style by app -->
+    <string name="styles_title">Style by app</string>
+    <string name="styles_nav_desc">Voice profile and register per app or kind of field</string>
+    <string name="styles_body">Add an app from the keyboard: More → Style for this app. Rules use only the app’s package name; IntentKey never reads other apps’ content.</string>
+    <string name="styles_empty">No rules yet.</string>
+    <string name="styles_add_field">Add a rule for a kind of field</string>
+    <string name="styles_field_email">Email subject</string>
+    <string name="styles_field_short">Short messages</string>
+    <string name="styles_field_long">Long messages</string>
+
+    <!-- Organization -->
+    <string name="org_title">Organization</string>
+    <string name="org_nav_desc">Join your school or team to get shared phrases and tones</string>
+    <string name="org_boundary_title">What your administrator can and can’t see</string>
+    <string name="org_boundary_body">Administrators can publish phrases and approved tones, choose languages, and require Zero-Trace. They can see aggregate action counts once five or more people have joined. They can’t see what you type, your Personal Voice, anchors, phrases, history or receipts. IntentKey doesn’t store message text, so there is none to show.</string>
+    <string name="org_managed">This phone is managed by your organization. Some settings are set by your administrator.</string>
+    <string name="org_join_body">Enter the join code from your administrator.</string>
+    <string name="org_code">Join code</string>
+    <string name="org_join">Join</string>
+    <string name="org_invalid_code">That join code isn’t valid.</string>
+    <string name="org_unreachable">Couldn’t reach IntentKey. Try again when you’re online.</string>
+    <string name="org_left">You left the organization</string>
+    <string name="org_policy_phrases">Shared phrases: %1$d</string>
+    <string name="org_policy_tones">Approved tones: %1$d</string>
+    <string name="org_policy_languages_all">Languages: all supported</string>
+    <string name="org_policy_languages">Languages: %1$s</string>
+    <string name="org_policy_online_on">Online actions: allowed</string>
+    <string name="org_policy_online_off">Online actions: turned off by your organization</string>
+    <string name="org_policy_zero_trace">Zero-Trace: required</string>
+    <string name="org_policy_residency">Data residency: %1$s</string>
+    <string name="org_refresh">Refresh</string>
+    <string name="org_leave">Leave</string>
+
+    <!-- Privacy dashboard additions -->
+    <string name="privacy_mode_on_device">On-device preferred</string>
+    <string name="privacy_mode_paused">Online actions paused</string>
+    <string name="privacy_org_blocks">Your organization or device management has turned off online actions.</string>
+    <string name="privacy_pause">Pause online actions</string>
+    <string name="privacy_pause_body">Keeps your choice but stops sending until you resume.</string>
+    <string name="privacy_zero_trace">Zero-Trace</string>
+    <string name="privacy_mode_zero_trace">Online actions on, with Zero-Trace</string>
+    <string name="privacy_zero_trace_required_org">Required by %1$s.</string>
+    <string name="privacy_zero_trace_required_managed">Required by your device management.</string>
+    <string name="privacy_zero_trace_body">Requests are sealed to IntentKey’s server, never logged, and keep no history on this phone.</string>
+    <string name="privacy_on_device">Prefer on-device processing</string>
+    <string name="privacy_on_device_body">Runs these on this phone: %1$s. Other actions ask before going online; IntentKey never switches silently.</string>
+    <string name="nano_title">Gemini Nano on this phone</string>
+    <string name="nano_checking">Checking whether this phone supports Gemini Nano…</string>
+    <string name="nano_unsupported">This phone doesn’t support Gemini Nano. Actions use IntentKey’s own rules or go online when you allow it.</string>
+    <string name="nano_downloadable">This phone supports Gemini Nano. Download it once and these actions run on the phone: free, private and offline.</string>
+    <string name="nano_downloading">Downloading Gemini Nano. Android does this in the background.</string>
+    <string name="nano_ready">Ready. Runs on this phone, free and private: %1$s. Nothing is sent for these actions.</string>
+    <string name="nano_download">Download Gemini Nano</string>
+    <string name="privacy_online_speech">Allow online speech recognition</string>
+    <string name="privacy_online_speech_body">Only used for dictation when this phone has no on-device recognizer.</string>
+    <string name="privacy_receipts_title">Recent online actions</string>
+    <string name="privacy_receipts_zero_trace">Zero-Trace actions are not listed: no receipt is kept for them.</string>
+    <string name="receipt_short_voice">voice traits</string>
+    <string name="receipt_short_protected">%1$d protected</string>
+    <string name="receipt_short_glossary">%1$d glossary</string>
+    <string name="privacy_audit">Privacy activity</string>
+    <string name="privacy_audit_body">When consent, Zero-Trace, deletions and exports changed. No content.</string>
+    <string name="privacy_audit_export">Export activity (CSV)</string>
+    <string name="privacy_snapshots">Earlier versions kept: %1$d</string>
+    <string name="privacy_snapshots_body">Intent Recovery keeps text from before each insert for 24 hours. Tap to clear now.</string>
+    <string name="audit_consent_granted">Online actions turned on</string>
+    <string name="audit_consent_revoked">Online actions turned off</string>
+    <string name="audit_paused">Online actions paused</string>
+    <string name="audit_resumed">Online actions resumed</string>
+    <string name="audit_zero_trace_on">Zero-Trace on</string>
+    <string name="audit_zero_trace_off">Zero-Trace off</string>
+    <string name="audit_local_deleted">Data on this phone deleted</string>
+    <string name="audit_server_deleted">Server data deleted</string>
+    <string name="audit_exported">Data exported</string>
+    <string name="audit_org_joined">Joined organization</string>
+    <string name="audit_org_left">Left organization</string>
+    <string name="audit_microphone">Microphone allowed</string>
+    <string name="audit_voice_deleted">Voice profiles deleted</string>
+    <string name="audit_snapshots_cleared">Earlier versions cleared</string>
+
+    <!-- Settings additions -->
+    <string name="settings_multilingual">Suggestions from all my languages</string>
+    <string name="settings_multilingual_desc">Never autocorrects a word that is valid in another enabled language.</string>
+    <string name="settings_french_spacing">French punctuation spacing</string>
+    <string name="settings_french_spacing_desc">Adds a narrow space before ? ! ; : when typing French.</string>
+    <string name="settings_edit_bar">Editing bar</string>
+    <string name="settings_edit_bar_desc">Undo, Redo, Text History and AI Edit above the suggestions.</string>
+    <string name="settings_situation">Suggest actions for my draft</string>
+    <string name="settings_situation_desc">Puts the action that fits first, based only on length, punctuation and spelling.</string>
+    <string name="settings_phrases_desc">Saved phrases and shortcuts</string>
+    <string name="settings_section_translation">Translation and writing</string>
+    <string name="settings_preview_languages">Show preview languages</string>
+    <string name="settings_preview_languages_desc">Language pairs that work but haven’t passed native-speaker evaluation yet.</string>
+    <string name="settings_preserve_loanwords">Keep loanwords and mixed-language parts</string>
+    <string name="settings_preserve_loanwords_desc">When translating mixed text, parts already in the target language are anchored.</string>
+    <string name="settings_preserve_scripts">Keep other scripts as written</string>
+    <string name="settings_preserve_scripts_desc">No transliteration of text in other writing systems.</string>
+    <string name="settings_section_accessibility">Accessibility</string>
+    <string name="settings_large_toolbar">Large toolbar</string>
+    <string name="settings_large_toolbar_desc">Bigger action buttons on two rows, easier with switch access and voice control.</string>
+    <string name="settings_one_handed">One-handed mode</string>
+    <string name="one_handed_off">Off</string>
+    <string name="one_handed_left">Left</string>
+    <string name="one_handed_right">Right</string>
+
+    <!-- Language packs -->
+    <string name="capability_on_device">On device</string>
+    <string name="packs_title">Language packs</string>
+    <string name="packs_body">Updated word lists for suggestions. Nothing downloads until you choose; the size is shown first.</string>
+    <string name="packs_row">%1$s · version %2$d · %3$s</string>
+    <string name="packs_check">Check for packs</string>
+    <string name="packs_download">Download</string>
+    <string name="packs_none">No new packs available.</string>
+    <string name="packs_confirm_title">Download %1$s pack?</string>
+    <string name="packs_confirm_body">Size: %1$s. License: %2$s. The file is checked before use.</string>
+    <string name="packs_installed">Pack installed</string>
+    <string name="packs_corrupt">The download didn’t match its checksum and was discarded.</string>
+    <string name="packs_unreachable">Couldn’t reach IntentKey. Try again when you’re online.</string>
+    <!-- Help topics for later phases -->
+    <string name="faq_q9">What are Intent Anchors?</string>
+    <string name="faq_a9">Words you pin before a rewrite, like “I will” or a deadline. The preview scores how well they survived and asks you to check before inserting if any changed. Open them from More → Intent Anchors.</string>
+    <string name="faq_q10">What does Zero-Trace do?</string>
+    <string name="faq_a10">Requests are encrypted to IntentKey’s server key on top of the usual connection security, are not written to IntentKey’s logs, and leave no receipt or history on your phone. The AI processor’s own terms still apply to the model call.</string>
+    <string name="faq_q11">How do I get an earlier version back?</string>
+    <string name="faq_a11">Long-press Undo after inserting, or use More → Recover earlier version. Restoring brings back the anchors and voice profile too. Versions are kept on your phone for 24 hours.</string>
+    <string name="faq_q12">What can my school or employer see?</string>
+    <string name="faq_a12">Only aggregate action counts once five or more people have joined. Never what you type, your voice profiles, anchors, phrases or history. See Settings → Organization.</string>
+    <string name="faq_q13">Where does dictation audio go?</string>
+    <string name="faq_a13">IntentKey prefers on-device speech recognition. If your phone only has an online recognizer, it is used only after you allow it. You always review the transcript before it is inserted.</string>
+</resources>

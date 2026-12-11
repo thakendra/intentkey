@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long-press the app icon: switch keyboards in one tap. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="switch_keyboard"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_keyboard"
+        android:shortcutShortLabel="@string/switch_shortcut_short"
+        android:shortcutLongLabel="@string/switch_shortcut_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.intentkeyboard"
+            android:targetClass="ai.intentkey.ui.SwitchKeyboardActivity" />
+    </shortcut>
+</shortcuts>

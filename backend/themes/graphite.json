@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "graphite",
+  "version": 1,
+  "name": "Graphite",
+  "creator": "IntentKey Design",
+  "category": "dark",
+  "description": "A calm charcoal keyboard with a soft blue accent for low-light typing.",
+  "dark": true,
+  "colors": {
+    "background": [
+      "#1B1D22"
+    ],
+    "key": "#2E3138",
+    "keyPressed": "#41454E",
+    "specialKey": "#24262C",
+    "specialKeyPressed": "#373A42",
+    "label": "#F2F3F5",
+    "hint": "#A7ACB7",
+    "accent": "#7C9CFF",
+    "onAccent": "#0B1020",
+    "keyBorder": "#00000000"
+  },
+  "shape": {
+    "cornerRadius": 8,
+    "borderWidth": 0,
+    "shadow": 0
+  },
+  "typography": {
+    "weight": "regular"
+  },
+  "minRenderer": 1
+}

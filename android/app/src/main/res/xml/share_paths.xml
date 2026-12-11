@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Shared files: Meaning Diff cards (cache, cleared each time) and Image Studio images the user made
+  (app storage), so they can be shared or inserted into a chat. Nothing else is exposed.
+-->
+<paths>
+    <cache-path name="shared" path="shared/" />
+    <files-path name="images" path="images/" />
+</paths>

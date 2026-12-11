@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Saves the Gemini API key on the server without showing it, checks it with Google first,
+# then restarts the API. Run on the server: intentkey-set-gemini-key
+set -euo pipefail
+ENV_FILE=/etc/intentkey/intentkey.env
+read -rsp "Paste the Gemini API key (it will not show): " KEY
+echo
+KEY="$(printf '%s' "$KEY" | tr -d '[:space:]')"
+[ -n "$KEY" ] || { echo "No key given. Nothing changed."; exit 1; }
+
+code=$(curl -s -o /dev/null -w '%{http_code}' -H "x-goog-api-key: $KEY" \
+  https://generativelanguage.googleapis.com/v1beta/models)
+if [ "$code" != "200" ]; then
+  echo "Google did not accept this key (HTTP $code). Nothing changed."
+  echo "Make a key at https://aistudio.google.com/apikey (it usually starts with AIza)."
+  exit 1
+fi
+
+tmp="$(mktemp)"
+grep -v '^GEMINI_API_KEY=' "$ENV_FILE" > "$tmp" || true
+printf 'GEMINI_API_KEY=%s\n' "$KEY" >> "$tmp"
+install -m 600 -o root -g root "$tmp" "$ENV_FILE"
+rm -f "$tmp"
+
+systemctl restart intentkey
+sleep 2
+if systemctl is-active --quiet intentkey; then
+  echo "Key saved. IntentKey API is running."
+else
+  echo "Key saved, but the API did not start. See: journalctl -u intentkey -n 50"
+  exit 1
+fi

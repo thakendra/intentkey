@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Actions added after launch -->
+    <string name="intent_simplify">Simplify</string>
+    <string name="intent_simplify_desc">Easier to read, same meaning</string>
+    <string name="intent_clarity">Check clarity</string>
+    <string name="intent_clarity_desc">Find phrases that could be misread. Changes nothing.</string>
+    <string name="intent_tone">Tone</string>
+    <string name="intent_tone_desc">Rewrite in one of your saved tones</string>
+    <string name="intent_cleanup">Clean up</string>
+    <string name="intent_cleanup_desc">Tidy a dictated message</string>
+    <string name="loading_simplify">Simplifying…</string>
+    <string name="loading_clarity">Checking clarity…</string>
+    <string name="loading_tone">Applying tone…</string>
+    <string name="loading_cleanup">Cleaning up…</string>
+
+    <!-- Top bar -->
+    <string name="notice_restored">Earlier version restored</string>
+    <string name="notice_parked">Draft parked</string>
+    <string name="notice_clarified">Clarified</string>
+    <string name="notice_anchors_saved">Anchors saved for this text</string>
+    <string name="notice_style_saved">Style saved for this app</string>
+    <string name="notice_shared">Diff ready to share</string>
+    <string name="ime_suggested_action">%1$s, suggested for this draft</string>
+    <string name="ime_anchor_count">Anchors: %1$d</string>
+    <string name="ime_profile_switch">Voice profile %1$s. Tap to switch.</string>
+    <string name="ime_profile_now">Voice profile: %1$s</string>
+    <string name="ime_badge_on_device">On device</string>
+    <string name="ime_badge_paused">Paused</string>
+    <string name="ime_resume_online">Online actions paused. Tap to resume.</string>
+    <string name="ime_badge_zero_trace">Zero-Trace</string>
+    <string name="ime_zero_trace_desc">Zero-Trace is on. Tap to turn it off.</string>
+    <string name="ime_pause_online">Online actions on. Tap to pause.</string>
+    <string name="ime_shortcut_expand">Insert “%1$s”</string>
+    <string name="ime_undo_history">Show earlier versions</string>
+
+    <!-- More panel -->
+    <string name="tools_section_actions">Actions</string>
+    <string name="tools_section_tools">Tools</string>
+    <string name="tools_anchors">Intent Anchors</string>
+    <string name="tools_anchors_desc">Pin words that must not change, like “I will” or a name</string>
+    <string name="tools_tones">Tones</string>
+    <string name="tools_tones_desc">Your saved tones and your organization’s</string>
+    <string name="tools_dictate">Dictate</string>
+    <string name="tools_dictate_desc">Speak, then review before inserting</string>
+    <string name="tools_phrases">Phrases and drafts</string>
+    <string name="tools_phrases_desc">Saved phrases and parked drafts</string>
+    <string name="tools_park">Park this draft</string>
+    <string name="tools_park_desc">Save the message to finish later</string>
+    <string name="tools_recover">Recover earlier version</string>
+    <string name="tools_recover_desc">Restore text from before an insert, with its anchors</string>
+    <string name="tools_app_style">Style for this app</string>
+    <string name="tools_app_style_desc">Voice profile and register to use here</string>
+    <string name="tools_zero_trace_on">Turn on Zero-Trace</string>
+    <string name="tools_zero_trace_off">Turn off Zero-Trace</string>
+    <string name="tools_zero_trace_desc">Sealed requests, no logs, no history kept</string>
+    <string name="tools_pause">Pause online actions</string>
+    <string name="tools_resume">Resume online actions</string>
+    <string name="tools_pause_desc">Keep your choice but stop sending for now</string>
+    <string name="tools_emoji_desc">Pick an emoji</string>
+    <string name="tools_one_handed_on">One-handed mode</string>
+    <string name="tools_one_handed_off">Full-width keyboard</string>
+    <string name="tools_one_handed_desc">Narrower keys on one side</string>
+    <string name="tools_settings">IntentKey settings</string>
+    <string name="tools_settings_desc">Profiles, phrases, privacy and more</string>
+
+    <string name="ime_consent_zero_trace">Want extra protection? Turn on Zero-Trace: requests are sealed end to end to IntentKey’s server and never logged.</string>
+    <string name="translate_preview_target">%1$s (preview)</string>
+    <string name="translate_preview_note">Preview: this pair works but hasn’t passed native-speaker evaluation. Check the result carefully.</string>
+    <string name="register_title">Cultural register</string>
+    <string name="register_none">Match the message</string>
+    <string name="simplify_body">Shorter sentences and common words, keeping every fact and request.</string>
+    <string name="simplify_level">Reading level</string>
+    <string name="simplify_1">Very simple</string>
+    <string name="simplify_2">Simple</string>
+    <string name="simplify_3">Standard</string>
+    <string name="simplify_4">Detailed</string>
+    <string name="simplify_5">Advanced</string>
+    <string name="tones_empty">No tones yet. Create them in the IntentKey app under Voice.</string>
+    <string name="tones_create">Open IntentKey</string>
+    <string name="tones_from_org">From your organization</string>
+    <string name="action_use_online">Use online</string>
+
+    <string name="error_quota_reset_unknown">midnight UTC</string>
+    <string name="error_consent_needed">Online actions are turned off.</string>
+    <string name="error_org_disabled">Your organization has turned off online actions. Typing and on-device features still work.</string>
+    <string name="error_zero_trace_required">Your organization requires Zero-Trace for online actions. Turn it on from More.</string>
+    <string name="error_on_device_unavailable">This action isn’t available on the device yet. Use online processing for it, or turn off “Prefer on-device” in Privacy.</string>
+
+    <!-- Preview -->
+    <string name="preview_register">Register: %1$s</string>
+    <string name="preview_reading_level">Reading level</string>
+    <string name="preview_reading_change">%1$s → %2$s</string>
+    <string name="preview_cultural_notes">Cultural adjustments</string>
+    <string name="preview_scripts_kept">Text in other scripts was kept as written.</string>
+    <string name="preview_share_diff">Share diff</string>
+    <string name="preview_integrity">Anchor integrity: %1$d/100</string>
+    <string name="lock_negation_short">Negation (yes/no meaning)</string>
+    <string name="check_kept">kept</string>
+    <string name="check_kept_as">kept as “%1$s”</string>
+    <string name="check_changed">changed</string>
+    <string name="check_unverified">couldn’t verify</string>
+    <string name="check_pinned">Pinned</string>
+    <string name="confidence_high">exact match</string>
+    <string name="confidence_medium">equivalent form</string>
+    <string name="confidence_low">not checkable</string>
+    <string name="preview_diff_map">How much changed</string>
+    <string name="change_unchanged">unchanged</string>
+    <string name="change_light">light change</string>
+    <string name="change_moderate">moderate change</string>
+    <string name="change_heavy">heavy change</string>
+    <string name="diff_map_row">Sentence %1$d: %2$s (%3$d%%)</string>
+    <string name="mirror_title">Sounds like you</string>
+    <string name="mirror_score">%1$d/100 compared with %2$s</string>
+    <string name="drift_more_formal">more formal than you</string>
+    <string name="drift_more_casual">more casual than you</string>
+    <string name="drift_warmer">warmer than you</string>
+    <string name="drift_cooler">cooler than you</string>
+    <string name="drift_more_direct">more direct than you</string>
+    <string name="drift_more_hedged">more hesitant than you</string>
+    <string name="drift_length">different length than you</string>
+    <string name="mirror_keep">Keep</string>
+    <string name="mirror_closer">Closer to my voice</string>
+    <string name="receipt_title">What was sent?</string>
+    <string name="receipt_title_local">Where was this processed?</string>
+    <string name="receipt_on_device">Processed on this phone. Nothing was sent.</string>
+    <string name="receipt_gemini_nano">Processed on this phone by Gemini Nano. Nothing was sent.</string>
+    <string name="ime_badge_gemini_nano">On this phone · Gemini Nano</string>
+    <string name="receipt_text">The text above (%1$d characters)</string>
+    <string name="receipt_languages">Languages: %1$s to %2$s</string>
+    <string name="receipt_language">Language: %1$s</string>
+    <string name="receipt_voice">Your Personal Voice traits (not your samples)</string>
+    <string name="receipt_register">Cultural register: %1$s</string>
+    <string name="receipt_protected">Protected values to keep: %1$d</string>
+    <string name="receipt_anchors">Anchors you pinned: %1$d</string>
+    <string name="receipt_glossary">Glossary terms: %1$d</string>
+    <string name="receipt_zero_trace">Sealed with Zero-Trace; not logged by IntentKey</string>
+    <string name="receipt_standard">Sent over TLS; IntentKey keeps no copy</string>
+    <string name="receipt_not_sent">Not sent: anything else in this field or app</string>
+    <string name="reading_very_easy">very easy</string>
+    <string name="reading_easy">easy</string>
+    <string name="reading_standard">standard</string>
+    <string name="reading_difficult">difficult</string>
+    <string name="reading_very_difficult">very difficult</string>
+    <string name="reading_grade">%1$s (grade %2$d)</string>
+
+    <!-- Anchors -->
+    <string name="anchors_pinned">Pinned</string>
+    <string name="anchors_auto">Protected automatically</string>
+    <string name="anchors_clear">Clear</string>
+    <string name="anchors_body">Tap the words that carry your intent. Pinned words must survive any rewrite; in a translation they must be translated faithfully. Neighbouring pinned words form one anchor.</string>
+    <string name="anchors_auto_note">Outlined words are already protected by Meaning Lock.</string>
+
+    <!-- Clarity -->
+    <string name="clarity_checking">Checking…</string>
+    <string name="clarity_check_online">Check online too</string>
+    <string name="clarity_none">Nothing likely to be misread.</string>
+    <string name="clarity_one">1 thing a reader could misread</string>
+    <string name="clarity_count">%1$d things a reader could misread</string>
+    <string name="clarity_note">Suggestions only. Nothing changes unless you tap an option.</string>
+    <string name="clarity_stale">The text changed, so that option wasn’t applied.</string>
+    <string name="clarity_online_done">Online check included.</string>
+    <string name="clarity_apply">Replace with %1$s</string>
+    <string name="clarity_practice">In the practice box the online check is off.</string>
+    <string name="clarity_relative_date">Relative dates can point to two different days.</string>
+    <string name="clarity_ambiguous_time">No am or pm: the reader may guess wrong.</string>
+    <string name="clarity_numeric_date">Day and month order differs between countries.</string>
+    <string name="clarity_vague_timing">Vague timing: readers may expect something different.</string>
+    <string name="clarity_idiom">An idiom a second-language reader may not know.</string>
+    <string name="clarity_regional">Means different things in different regions.</string>
+    <string name="clarity_reference">Starts without saying what “it” or “this” refers to.</string>
+    <string name="clarity_double_negative">Double negative: can read as the opposite.</string>
+    <string name="clarity_shouting">All capitals can read as shouting.</string>
+    <string name="clarity_tone">Short replies like this can read as curt or sarcastic.</string>
+    <string name="clarity_other">May be misread.</string>
+
+    <!-- Recovery -->
+    <string name="recovery_body">Versions from before each insert in this app. Restoring also brings back the anchors and voice profile you used. Kept on this phone for 24 hours.</string>
+    <string name="recovery_not_found">The inserted text isn’t near the cursor any more, so nothing was replaced. You can copy the earlier version instead.</string>
+    <string name="recovery_empty">No earlier versions for this app.</string>
+    <string name="recovery_restore">Restore</string>
+    <string name="recovery_copy_original">Copy earlier version</string>
+
+    <!-- Phrases -->
+    <string name="phrases_manage">Manage</string>
+    <string name="phrases_yours">Your phrases</string>
+    <string name="phrases_empty">Add phrases and shortcuts in the IntentKey app.</string>
+    <string name="phrases_from_org">From %1$s</string>
+    <string name="phrases_parked">Parked drafts</string>
+    <string name="phrases_parked_empty">Nothing parked.</string>
+
+    <!-- App style -->
+    <string name="app_style_title">Style for %1$s</string>
+    <string name="app_style_body">Applied whenever you type in this app. Stored only on this phone; IntentKey never reads the app’s content.</string>
+    <string name="app_style_profile">Voice profile</string>
+    <string name="app_style_no_profiles">Create voice profiles in the IntentKey app.</string>
+    <string name="app_style_default">Default</string>
+
+    <!-- Dictation -->
+    <string name="dictation_on_device">on this phone</string>
+    <string name="dictation_service">by your device’s speech service, which may use the internet</string>
+    <string name="dictation_listening">Listening</string>
+    <string name="dictation_stop">Stop</string>
+    <string name="dictation_recording">Recording. Speech is recognised %1$s.</string>
+    <string name="dictation_review">Review dictation</string>
+    <string name="dictation_again">Dictate again</string>
+    <string name="dictation_review_body">Recognised %1$s. Nothing is inserted until you tap Insert.</string>
+    <string name="dictation_transcript">Transcript</string>
+    <string name="dictation_cleaned">Cleaned up</string>
+    <string name="dictation_clean_local">Clean up on device</string>
+    <string name="dictation_clean_online">Clean up online</string>
+    <string name="dictation_permission">Dictation needs the microphone. IntentKey only listens while this panel says Listening.</string>
+    <string name="dictation_allow_mic">Allow microphone</string>
+    <string name="dictation_online_needed">This phone has no on-device speech recognition. Your device’s speech service can do it, but may send audio online.</string>
+    <string name="dictation_allow_online">Allow online speech</string>
+    <string name="dictation_unavailable">Speech recognition isn’t available on this device.</string>
+    <string name="dictation_disabled">Dictation is turned off by your organization.</string>
+    <string name="dictation_no_match">Didn’t catch that. Try again closer to the microphone.</string>
+    <string name="dictation_network">The speech service couldn’t be reached.</string>
+    <string name="dictation_audio">The microphone isn’t available right now.</string>
+    <string name="dictation_busy">The speech service is busy. Try again in a moment.</string>
+    <string name="dictation_other">Dictation stopped unexpectedly.</string>
+
+    <!-- Managed configuration (EMM) -->
+    <string name="managed_join_code">Organization join code</string>
+    <string name="managed_join_code_desc">Joins members to your IntentKey organization automatically.</string>
+    <string name="managed_disable_online">Turn off online actions</string>
+    <string name="managed_require_zero_trace">Require Zero-Trace</string>
+    <string name="managed_allowed_languages">Allowed languages</string>
+    <string name="managed_allowed_languages_desc">Comma-separated language codes, for example en,es. Empty allows all.</string>
+    <string name="managed_disable_dictation">Turn off dictation</string>
+
+    <!-- Undo, redo and Text History -->
+    <string name="edit_undo">Undo</string>
+    <string name="edit_redo">Redo</string>
+    <string name="edit_history">History</string>
+    <string name="edit_ai">AI Edit</string>
+    <string name="notice_redone">Change redone</string>
+    <string name="notice_redo_failed">Can’t redo: the text was changed outside the keyboard</string>
+    <string name="history_title">Text History</string>
+    <string name="history_subtitle">This text field · Stored temporarily on this phone, cleared when you leave the field.</string>
+    <string name="history_off">History is off in password and other private fields. Nothing typed here is recorded.</string>
+    <string name="history_current">Current version</string>
+    <string name="history_earlier">Earlier versions</string>
+    <string name="history_empty">No earlier versions yet. Versions are kept when you pause, before large deletions and around AI edits.</string>
+    <string name="history_unreadable">This text is too long to show here.</string>
+    <string name="history_restore_to">Restore to: %1$s</string>
+    <string name="history_restore_note">Restoring replaces all text in this field. You can undo it.</string>
+    <string name="history_restore">Restore</string>
+    <string name="history_failed">Couldn’t restore: the text is too long or was changed outside the keyboard.</string>
+    <string name="history_earlier_ai">AI edits from earlier (%1$d)</string>
+    <string name="history_reason_original">Original</string>
+    <string name="history_just_now">Just now</string>
+    <string name="history_reason_pause">While typing</string>
+    <string name="history_reason_before_ai">Before AI edit</string>
+    <string name="history_reason_after_ai">After AI edit</string>
+    <string name="history_reason_before_delete">Before deleting</string>
+    <string name="history_reason_before_restore">Before restoring</string>
+</resources>

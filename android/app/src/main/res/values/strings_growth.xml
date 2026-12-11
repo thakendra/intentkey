@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Errors -->
+    <string name="error_spend_limit">You’ve reached today’s AI limit. It resets tomorrow.</string>
+
+    <!-- Privacy audit -->
+    <string name="audit_usage_sharing_on">Usage counts sharing turned on</string>
+    <string name="audit_usage_sharing_off">Usage counts sharing turned off</string>
+    <string name="audit_chat_history_off">Assistant chat history turned off and deleted</string>
+
+    <!-- Ratings -->
+    <string name="rating_question">Helpful?</string>
+    <string name="rating_helpful">Helpful</string>
+    <string name="rating_helpful_selected">Rated helpful</string>
+    <string name="rating_not_helpful">Not helpful</string>
+    <string name="rating_not_helpful_selected">Rated not helpful</string>
+    <string name="rating_thanks">Thanks, that helps us improve</string>
+
+    <!-- Assistant history -->
+    <string name="assistant_history">Chats</string>
+    <string name="assistant_new_chat">New chat</string>
+    <string name="assistant_history_empty">Your chats will appear here. They’re saved on this phone only.</string>
+    <string name="assistant_history_off">Chat history is off. Turn it on to keep your chats on this phone.</string>
+    <string name="assistant_keep_history">Save Assistant chats on this phone</string>
+    <string name="assistant_keep_history_desc">Pick up a chat later. Saved on this phone only, never backed up. Turning this off deletes saved chats.</string>
+    <string name="assistant_history_meta">%1$s · %2$d messages</string>
+    <string name="assistant_history_delete">Delete chat “%1$s”</string>
+
+    <!-- Connected workflows -->
+    <string name="workflow_make_task">Make task</string>
+    <string name="workflow_ask_assistant">Ask Assistant</string>
+    <string name="workflow_send_title">Send: %1$s</string>
+    <string name="task_ask_prompt">Help me get this task done: “%1$s”. Suggest the steps and anything I should prepare.</string>
+    <string name="task_ask_when">When: %1$s</string>
+    <string name="task_ask_notes">My notes: %1$s</string>
+    <string name="note_ask_prompt">Here is a note I saved%1$s. Summarize it and suggest what I could do with it:\n\n%2$s</string>
+
+    <!-- Your AI usage -->
+    <string name="usage_title">Your AI usage</string>
+    <string name="usage_nav_desc">Today’s allowance and what you used this week</string>
+    <string name="usage_today">Today</string>
+    <string name="usage_online_off_title">Online features are off</string>
+    <string name="usage_online_off_body">Turn on online features to see today’s allowance. The counts below are from this phone.</string>
+    <string name="usage_text_actions">AI actions</string>
+    <string name="usage_images">Images</string>
+    <string name="usage_used_of">%1$d of %2$d used</string>
+    <string name="usage_remaining">%1$d left</string>
+    <string name="usage_resets">resets at %1$s</string>
+    <string name="usage_plan_free">You’re on the Free plan.</string>
+    <string name="usage_plan_plus">You’re on Plus. Thank you!</string>
+    <string name="usage_get_plus">See IntentKey Plus</string>
+    <string name="usage_loading">Checking today’s allowance…</string>
+    <string name="usage_unavailable">Couldn’t check today’s allowance. Check your connection and try again.</string>
+    <string name="usage_week">Last 7 days on this phone</string>
+    <string name="usage_week_empty">No AI actions yet this week.</string>
+    <string name="usage_feature_ok">%1$d done</string>
+    <string name="usage_feature_ok_failed">%1$d done · %2$d didn’t work</string>
+    <plurals name="usage_week_total">
+        <item quantity="one">%1$d AI action this week · %2$d%% worked</item>
+        <item quantity="other">%1$d AI actions this week · %2$d%% worked</item>
+    </plurals>
+    <string name="usage_privacy">About these numbers</string>
+    <string name="usage_privacy_body">These counts stay on this phone. They say how often you used each feature, never what you typed.</string>
+    <string name="usage_sharing_on">Sharing anonymous usage counts: on</string>
+    <string name="usage_sharing_off">Sharing anonymous usage counts: off</string>
+    <string name="usage_sharing_change">Change in Privacy</string>
+    <string name="usage_feature_fix">Fix</string>
+    <string name="usage_feature_clarify">Clarify</string>
+    <string name="usage_feature_shorten">Shorten</string>
+    <string name="usage_feature_warmer">Warmer</string>
+    <string name="usage_feature_direct">Direct</string>
+    <string name="usage_feature_formal">Formal</string>
+    <string name="usage_feature_simplify">Simplify</string>
+    <string name="usage_feature_translate">Translate</string>
+    <string name="usage_feature_clarity">Clarity check</string>
+    <string name="usage_feature_tone">Tone</string>
+    <string name="usage_feature_cleanup">Clean up dictation</string>
+    <string name="usage_feature_transliterate">Script conversion</string>
+    <string name="usage_feature_reply">Smart Reply</string>
+    <string name="usage_feature_compose">Write for me</string>
+    <string name="usage_feature_ask">Assistant and Ask AI</string>
+    <string name="usage_feature_plan">Tasks from text</string>
+    <string name="usage_feature_research">Web answers</string>
+    <string name="usage_feature_study">Study</string>
+    <string name="usage_feature_image_ask">Ask about an image</string>
+    <string name="usage_feature_image_generate">Image generation</string>
+    <string name="usage_feature_theme">AI themes</string>
+    <string name="usage_feature_other">Other</string>
+
+    <!-- Opt-in usage counts -->
+    <string name="usage_prompt_title">Help improve IntentKey?</string>
+    <string name="usage_prompt_body">Share anonymous daily counts, like how often the keyboard opened, which AI features worked and crash types. Never what you type. You can change this anytime in Privacy.</string>
+    <string name="usage_prompt_yes">Share counts</string>
+    <string name="usage_prompt_no">No thanks</string>
+    <string name="privacy_improve_title">Help improve IntentKey</string>
+    <string name="privacy_share_usage">Share anonymous usage counts</string>
+    <string name="privacy_share_usage_body">Once a day: how often the keyboard and app opened, which setup step you reached, how many AI actions worked or failed, and crash types. Never text, never what you type.</string>
+    <string name="privacy_share_usage_preview">See what’s shared</string>
+    <string name="privacy_share_usage_preview_body">Today’s report, exactly as it would be sent (with an anonymous install ID):</string>
+
+    <!-- Feedback -->
+    <string name="feedback_title">Send feedback</string>
+    <string name="feedback_nav_desc">Report a problem or suggest an idea</string>
+    <string name="feedback_intro">Tell us what works and what doesn’t. We read every message.</string>
+    <string name="feedback_rating">How is IntentKey for you?</string>
+    <string name="feedback_star">%1$d out of 5</string>
+    <string name="feedback_about">What is it about?</string>
+    <string name="feedback_cat_bug">Something’s broken</string>
+    <string name="feedback_cat_idea">Idea</string>
+    <string name="feedback_cat_ai">AI answers</string>
+    <string name="feedback_cat_keyboard">Keyboard</string>
+    <string name="feedback_cat_other">Other</string>
+    <string name="feedback_message">Your message (optional)</string>
+    <string name="feedback_message_hint">What happened, or what would make IntentKey better?</string>
+    <string name="feedback_include_device">Include app version and phone model</string>
+    <string name="feedback_device_value">IntentKey %1$s · Android %2$s · %3$s</string>
+    <string name="feedback_privacy">Please don’t include passwords or private details. Feedback is sent to IntentKey with an anonymous install ID.</string>
+    <string name="feedback_send">Send</string>
+    <string name="feedback_sending">Sending…</string>
+    <string name="feedback_sent">Thanks! Your feedback was sent.</string>
+    <string name="feedback_failed">Couldn’t send. Check your connection and try again.</string>
+
+    <!-- Smart Reply guide -->
+    <string name="reply_tone_keep_mine">Keep my style</string>
+    <string name="tools_history_desc">Earlier versions of this text; restore one</string>
+    <string name="reply_guide_intro">Smart Reply works right in the keyboard, in WhatsApp, Messenger, Gmail or any app. Tap Reply above the keys.</string>
+    <string name="reply_guide_typed_title">Type a few words, tap Reply</string>
+    <string name="reply_guide_typed_body">Write what you mean, any way you like: “ok bholi aauchu”, “cant come sick”. Reply turns it into three polished messages. Tap one and it replaces your words.</string>
+    <string name="reply_guide_copied_title">Got a message? Copy it, tap Reply</string>
+    <string name="reply_guide_copied_body">Long-press the message, tap Copy, then tap the Reply chip above the keys. You get three replies in the same language and style.</string>
+    <string name="reply_guide_both_title">Both: say how to answer</string>
+    <string name="reply_guide_both_body">Copy their message, type “no, busy” or “yes 5 baje”, tap Reply. The replies answer their message the way you meant.</string>
+    <string name="reply_guide_try">Try it here</string>
+    <string name="reply_guide_switch">Switch to the IntentKey keyboard to try Reply</string>
+    <string name="reply_guide_switch_button">Switch keyboard</string>
+    <string name="reply_guide_field">Type a few words</string>
+    <string name="reply_guide_field_hint">e.g. sorry late, traffic. 10 min ma pugchu</string>
+
+    <!-- Keyboard switching -->
+    <string name="switch_title">Use IntentKey as your keyboard</string>
+    <string name="switch_ready_title">IntentKey is your keyboard</string>
+    <string name="switch_ready_body">All set. To switch back any time, tap the globe key, or long-press the IntentKey app icon and choose Switch keyboard.</string>
+    <string name="switch_step_enable">Turn on IntentKey in Android settings</string>
+    <string name="switch_step_choose">Choose IntentKey</string>
+    <string name="switch_step_done">done</string>
+    <string name="switch_step_todo">to do</string>
+    <string name="switch_button_enable">Turn on IntentKey</string>
+    <string name="switch_button_choose">Switch to IntentKey</string>
+    <string name="switch_hint_enable">Android asks once for any new keyboard: switch IntentKey on, then press Back. The keyboard list opens by itself.</string>
+    <string name="switch_hint_choose">Pick IntentKey in the list that opens. That’s it.</string>
+    <string name="switch_not_now">Not now</string>
+    <string name="switch_shortcut_short">Switch keyboard</string>
+    <string name="switch_shortcut_long">Switch keyboard</string>
+    <string name="switch_tile_label">IntentKey</string>
+    <string name="switch_tile_on">Keyboard on</string>
+    <string name="switch_tile_off">Tap to switch</string>
+
+    <!-- Plus offer (price test) -->
+    <string name="offer_title_a">Do more with IntentKey Plus</string>
+    <string name="offer_title_b">Never run out of AI actions</string>
+    <string name="offer_body">Plus gives you %1$d AI actions a day and more images.</string>
+    <string name="offer_see">See Plus</string>
+    <string name="offer_not_now">Not now</string>
+</resources>

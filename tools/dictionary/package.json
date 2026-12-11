@@ -1,0 +1,12 @@
+{
+  "name": "intentkey-dictionary-builder",
+  "private": true,
+  "type": "module",
+  "description": "Builds the bundled English word list for the keyboard from SCOWL via wordlist-english.",
+  "scripts": {
+    "build": "node build-en.mjs ../../android/app/src/main/assets/dict/en.tsv"
+  },
+  "dependencies": {
+    "wordlist-english": "1.2.1"
+  }
+}

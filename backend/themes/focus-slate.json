@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "focus-slate",
+  "version": 1,
+  "name": "Focus Slate",
+  "creator": "IntentKey Design",
+  "category": "productivity",
+  "description": "High-legibility slate with medium-weight labels for long writing sessions.",
+  "dark": false,
+  "colors": {
+    "background": [
+      "#E6E9EE"
+    ],
+    "key": "#F8FAFC",
+    "keyPressed": "#E2E8F0",
+    "specialKey": "#CBD5E1",
+    "specialKeyPressed": "#B8C4D4",
+    "label": "#0F172A",
+    "hint": "#475569",
+    "accent": "#0F766E",
+    "onAccent": "#FFFFFF",
+    "keyBorder": "#00000000"
+  },
+  "shape": {
+    "cornerRadius": 6,
+    "borderWidth": 0,
+    "shadow": 0
+  },
+  "typography": {
+    "weight": "medium"
+  },
+  "minRenderer": 1
+}

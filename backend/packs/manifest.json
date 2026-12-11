@@ -1,0 +1,13 @@
+{
+  "packs": [
+    {
+      "language": "en",
+      "version": 2,
+      "kind": "dictionary",
+      "file": "en-dictionary-v2.tsv",
+      "bytes": 1554842,
+      "sha256": "e4d3183bb70d67f5ee9bf74c6ee2eb075c18a6d060584724429d9baa884ed816",
+      "license": "SCOWL (permissive), see SCOWL-Copyright.txt"
+    }
+  ]
+}

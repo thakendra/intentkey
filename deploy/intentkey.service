@@ -1,0 +1,21 @@
+[Unit]
+Description=IntentKey API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=intentkey
+Group=intentkey
+WorkingDirectory=/opt/intentkey/backend
+EnvironmentFile=/etc/intentkey/intentkey.env
+ExecStart=/usr/bin/node dist/src/server.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/intentkey/backend/data
+
+[Install]
+WantedBy=multi-user.target

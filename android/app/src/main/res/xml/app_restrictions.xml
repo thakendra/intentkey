@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Managed configuration for organization deployments (EMM). These only restrict IntentKey. -->
+<restrictions xmlns:android="http://schemas.android.com/apk/res/android">
+    <restriction
+        android:key="org_join_code"
+        android:title="@string/managed_join_code"
+        android:description="@string/managed_join_code_desc"
+        android:restrictionType="string" />
+    <restriction
+        android:key="disable_online_actions"
+        android:title="@string/managed_disable_online"
+        android:restrictionType="bool"
+        android:defaultValue="false" />
+    <restriction
+        android:key="require_zero_trace"
+        android:title="@string/managed_require_zero_trace"
+        android:restrictionType="bool"
+        android:defaultValue="false" />
+    <restriction
+        android:key="allowed_languages"
+        android:title="@string/managed_allowed_languages"
+        android:description="@string/managed_allowed_languages_desc"
+        android:restrictionType="string" />
+    <restriction
+        android:key="disable_dictation"
+        android:title="@string/managed_disable_dictation"
+        android:restrictionType="bool"
+        android:defaultValue="false" />
+</restrictions>
