@@ -52,13 +52,13 @@ $apkSource = "app\build\outputs\apk\release\app-release.apk"
 $launchDir = Join-Path (Split-Path -Parent $scriptDir) "launch"
 
 if (Test-Path $aabSource) {
-    Copy-Item $aabSource (Join-Path $launchDir "IntentKey-1.2.1-release.aab") -Force
+    Copy-Item $aabSource (Join-Path $launchDir "IntentKey-1.2.2-release.aab") -Force
     Copy-Item $aabSource (Join-Path $launchDir "IntentKey-release.aab") -Force
-    Write-Host "SUCCESS: Release AAB copied to launch/IntentKey-1.2.1-release.aab" -ForegroundColor Green
+    Write-Host "SUCCESS: Release AAB copied to launch/IntentKey-1.2.2-release.aab" -ForegroundColor Green
 }
 
 if (Test-Path $apkSource) {
-    Copy-Item $apkSource (Join-Path $launchDir "IntentKey-1.2.1-release.apk") -Force
+    Copy-Item $apkSource (Join-Path $launchDir "IntentKey-1.2.2-release.apk") -Force
     Copy-Item $apkSource (Join-Path $launchDir "IntentKey-release.apk") -Force
-    Write-Host "SUCCESS: Release APK copied to launch/IntentKey-1.2.1-release.apk" -ForegroundColor Green
+    Write-Host "SUCCESS: Release APK copied to launch/IntentKey-1.2.2-release.apk" -ForegroundColor Green
 }

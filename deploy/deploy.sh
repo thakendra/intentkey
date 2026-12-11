@@ -11,7 +11,7 @@ SSH_OPTS=(-o BatchMode=yes -o StrictHostKeyChecking=accept-new)
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
 if [ "${1:-}" = "--setup" ]; then
-  tar -C "$ROOT/deploy" -czf - setup-vps.sh intentkey.service Caddyfile intentkey-set-gemini-key \
+  tar -C "$ROOT/deploy" -czf - setup-vps.sh intentkey.service nginx-intentkey.conf intentkey-set-gemini-key \
     | ssh "${SSH_OPTS[@]}" "$HOST" "rm -rf /root/intentkey-deploy && mkdir -p /root/intentkey-deploy && tar -xzf - -C /root/intentkey-deploy && bash /root/intentkey-deploy/setup-vps.sh '$DOMAIN'"
 fi
 

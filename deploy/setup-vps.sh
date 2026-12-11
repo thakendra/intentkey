@@ -1,28 +1,21 @@
 #!/usr/bin/env bash
-# One-time server setup for the IntentKey API on Ubuntu/Debian. Run as root:
+# One-time server setup for the IntentKey API on a server that already runs nginx with a
+# Let's Encrypt certificate for DOMAIN (shared with other sites). Run as root:
 #   bash setup-vps.sh srv2228875.hstgr.cloud
+# It adds its own nginx site on port 8443 and never edits other sites or the firewall.
 # Safe to run again: it keeps existing secrets and settings.
 set -euo pipefail
 DOMAIN="${1:?usage: setup-vps.sh <domain>}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 export DEBIAN_FRONTEND=noninteractive
 
-apt-get update -y
-apt-get install -y curl ca-certificates gnupg ufw openssl debian-keyring debian-archive-keyring apt-transport-https
-
-# Node.js 22 (the API needs 22 or newer).
+# Node.js 22 or newer.
 if ! command -v node >/dev/null || [ "$(node -p 'process.versions.node.split(".")[0]')" -lt 22 ]; then
   curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
   apt-get install -y nodejs
 fi
-
-# Caddy: HTTPS with an automatic Let's Encrypt certificate.
-if ! command -v caddy >/dev/null; then
-  curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | gpg --dearmor --yes -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
-  curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' > /etc/apt/sources.list.d/caddy-stable.list
-  apt-get update -y
-  apt-get install -y caddy
-fi
+command -v nginx >/dev/null || { apt-get update -y; apt-get install -y nginx; }
+[ -f "/etc/letsencrypt/live/$DOMAIN/fullchain.pem" ] || { echo "No certificate for $DOMAIN in /etc/letsencrypt/live."; exit 1; }
 
 # A locked-down user that runs the API.
 id intentkey >/dev/null 2>&1 || useradd --system --home /opt/intentkey --shell /usr/sbin/nologin intentkey
@@ -33,6 +26,7 @@ chown -R intentkey:intentkey /opt/intentkey/backend/data
 if [ ! -f /etc/intentkey/intentkey.env ]; then
   cat > /etc/intentkey/intentkey.env <<EOF
 NODE_ENV=production
+HOST=127.0.0.1
 PORT=8787
 MODEL_PROVIDER=gemini
 TRUST_PROXY=true
@@ -48,16 +42,26 @@ chmod 600 /etc/intentkey/intentkey.env
 
 install -m 644 "$HERE/intentkey.service" /etc/systemd/system/intentkey.service
 install -m 755 "$HERE/intentkey-set-gemini-key" /usr/local/bin/intentkey-set-gemini-key
-sed "s/__DOMAIN__/$DOMAIN/" "$HERE/Caddyfile" > /etc/caddy/Caddyfile
+sed "s/__DOMAIN__/$DOMAIN/g" "$HERE/nginx-intentkey.conf" > /etc/nginx/sites-available/intentkey
+ln -sf /etc/nginx/sites-available/intentkey /etc/nginx/sites-enabled/intentkey
 
-# Firewall: only SSH and web traffic reach the server.
-ufw allow OpenSSH
-ufw allow 80/tcp
-ufw allow 443/tcp
-ufw --force enable
+# Check the whole nginx config before reloading, so a mistake never takes other sites down.
+if nginx -t; then
+  systemctl reload nginx
+else
+  rm -f /etc/nginx/sites-enabled/intentkey
+  echo "nginx config check failed; IntentKey site not enabled."
+  exit 1
+fi
+
+# Reload nginx after certificate renewals so port 8443 picks up the new certificate.
+mkdir -p /etc/letsencrypt/renewal-hooks/deploy
+cat > /etc/letsencrypt/renewal-hooks/deploy/reload-nginx.sh <<'EOF'
+#!/bin/sh
+systemctl reload nginx
+EOF
+chmod 755 /etc/letsencrypt/renewal-hooks/deploy/reload-nginx.sh
 
 systemctl daemon-reload
 systemctl enable intentkey
-systemctl enable caddy
-systemctl restart caddy
 echo "Server ready. Next: deploy the code, then run intentkey-set-gemini-key."

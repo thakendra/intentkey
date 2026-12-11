@@ -37,7 +37,8 @@ server.headersTimeout = 10_000;
 // never reuses a connection the server has just closed. headersTimeout must stay below this.
 server.keepAliveTimeout = 65_000;
 
-server.listen(config.port, () => {
+// HOST=127.0.0.1 keeps the API reachable only through the HTTPS proxy in front of it.
+server.listen(config.port, process.env.HOST || undefined, () => {
   console.log(
     JSON.stringify({
       ts: new Date().toISOString(),

@@ -676,6 +676,13 @@ export function createApp(deps: AppDeps) {
       return { route: '/admin/metrics', status: 200, raw: { type: 'text/html; charset=utf-8', data: page } };
     }
 
+    // Public privacy policy, linked from Google Play and the app.
+    if (method === 'GET' && (path === '/privacy' || path === '/privacy/')) {
+      const page = await readFile(normalize(join(config.publicDir, 'privacy.html'))).catch(() => null);
+      if (!page) throw new HttpError(404, 'not_found', 'Not found.');
+      return { route: '/privacy', status: 200, raw: { type: 'text/html; charset=utf-8', data: page } };
+    }
+
     if (method === 'POST' && path === '/v1/transform') {
       const installId = await authenticate(req);
       return { route: path, status: 200, body: await transform(installId, await readJson(req), signal, false) };
@@ -886,7 +893,7 @@ function knownRoute(url: string | undefined): string {
   if (/^\/v1\/themes\/[^/]+\/rating$/.test(path)) return '/v1/themes/:id/rating';
   return [
     '/healthz', '/v1/config', '/v1/installs', '/v1/installs/me', '/v1/transform', '/v1/transform/sealed', '/v1/entitlements/me',
-    '/v1/entitlements/google-play', '/v1/packs', '/v1/themes', '/v1/reply', '/v1/images/ask', '/v1/images/generate', '/v1/compose', '/v1/research', '/v1/study', '/v1/ask', '/v1/plan', '/v1/themes/generate', '/v1/usage', '/v1/metrics/daily', '/v1/feedback', '/v1/feedback/ai', '/v1/admin/metrics', '/admin/metrics', '/v1/org/join', '/v1/org/membership', '/v1/admin/orgs', '/admin',
+    '/v1/entitlements/google-play', '/v1/packs', '/v1/themes', '/v1/reply', '/v1/images/ask', '/v1/images/generate', '/v1/compose', '/v1/research', '/v1/study', '/v1/ask', '/v1/plan', '/v1/themes/generate', '/v1/usage', '/v1/metrics/daily', '/v1/feedback', '/v1/feedback/ai', '/v1/admin/metrics', '/admin/metrics', '/v1/org/join', '/v1/org/membership', '/v1/admin/orgs', '/admin', '/privacy',
   ].includes(path)
     ? path
     : 'unmatched';

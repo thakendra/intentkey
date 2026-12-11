@@ -1,7 +1,7 @@
 * text=auto
 *.sh text eol=lf
 deploy/intentkey-set-gemini-key text eol=lf
-deploy/Caddyfile text eol=lf
+deploy/nginx-intentkey.conf text eol=lf
 deploy/intentkey.service text eol=lf
 gradlew text eol=lf
 *.bat text eol=crlf
